@@ -1,43 +1,43 @@
 # SQL Treeni
 
-Selainpohjainen SQL-harjoitusalusta. Kaikki ajetaan paikallisesti — ei taustapalvelinta, ei tietokantayhteyksiä. SQLite pyörii suoraan selaimessa [sql.js](https://github.com/sql-js/sql.js):n (WebAssembly) avulla.
+A browser-based SQL learning playground. Everything runs locally — no backend, no database connections. SQLite runs directly in the browser via [sql.js](https://github.com/sql-js/sql.js) (WebAssembly).
 
-## Ominaisuudet
+## Features
 
-- **6 taulun verkkokauppaskeema** suomenkielisellä testidatalla (asiakkaat, tuotteet, kategoriat, tilaukset, tilausrivit, toimittajat)
-- **30 progressiivista tehtävää** kolmella vaikeustasolla (helppo / keskitaso / vaikea)
-- Aiheet: `WHERE`, `ORDER BY`, `JOIN` (2 ja 3+ taulua), `GROUP BY`, `COUNT/SUM/AVG`, `HAVING`, alikyselyt, `UNION`, `LEFT JOIN`, `IS NULL`
-- **Skeemaselain**, jossa sarakkeet, tyypit sekä PK- ja FK-merkinnät
-- **Taulujen esikatselu** ruudun yläreunassa
-- **SQL-editori** suomenkielisillä virheilmoituksilla, suoritus `Ctrl/Cmd + Enter`
-- **Automaattinen tarkistus** vertaa tulosta mallivastaukseen
-- **Edistymisen seuranta** (tallennetaan `localStorage`-muistiin)
-- Tumma teema, monospace-fontti
+- **6-table e-commerce schema** with realistic Finnish sample data (customers, products, categories, orders, order rows, suppliers)
+- **30 progressive exercises** across three difficulty levels (helppo / keskitaso / vaikea)
+- Topics: `WHERE`, `ORDER BY`, `JOIN` (2 and 3+ tables), `GROUP BY`, `COUNT/SUM/AVG`, `HAVING`, subqueries, `UNION`, `LEFT JOIN`, `IS NULL`
+- **Schema sidebar** showing columns, types, and PK/FK badges
+- **Mini data grids** previewing all tables at the top of the screen
+- **SQL editor** with Finnish error messages; run with `Ctrl/Cmd + Enter`
+- **Automatic checking** that compares your result against the reference solution
+- **Progress tracking** persisted to `localStorage`
+- Dark theme, monospace UI
 
-## Käynnistys
+## Getting started
 
 ```bash
 npm install
 npm run dev
 ```
 
-Tuotantoversio:
+Production build:
 
 ```bash
 npm run build
 npm run preview
 ```
 
-## Teknologiat
+## Tech stack
 
 - React 18 + TypeScript
 - Vite
 - Tailwind CSS
-- sql.js (ladataan CDN:stä, ei npm-riippuvuutta)
+- sql.js (loaded from CDN, no npm dependency)
 
-## Skeema
+## Schema
 
-| Taulu        | Sarakkeet                                                |
+| Table        | Columns                                                  |
 | ------------ | -------------------------------------------------------- |
 | `Asiakas`    | id, nimi, kaupunki, syntymavuosi, email                  |
 | `Kategoria`  | id, nimi                                                 |
@@ -46,23 +46,25 @@ npm run preview
 | `TilausRivi` | id, tilaus_id → Tilaus, tuote_id → Tuote, maara          |
 | `Toimittaja` | id, nimi, maa, email                                     |
 
-Osa `email`- ja `kategoria_id`-kentistä on tarkoituksella `NULL`, jotta `IS NULL` -tehtäviä voi harjoitella.
+Some `email` and `kategoria_id` values are intentionally `NULL` so you can practise `IS NULL` queries.
 
-## Projektirakenne
+> Note: table and column names are in Finnish (the exercises themselves are written in Finnish), but the rest of the documentation and UI scaffolding is approachable from English.
+
+## Project layout
 
 ```
 src/
-  App.tsx          # pääkomponentti (UI, editori, tarkistus)
-  db.ts            # skeema + siemen­data
-  exercises.ts     # 30 tehtävää mallivastauksineen
+  App.tsx          # main component (UI, editor, validation)
+  db.ts            # schema + seed data
+  exercises.ts     # 30 exercises with reference solutions
   main.tsx
   index.css
-index.html         # lataa sql.js:n CDN:stä
+index.html         # loads sql.js from a CDN
 ```
 
-## Vinkit
+## Tips
 
-- `Ctrl/Cmd + Enter` suorittaa kyselyn
-- Klikkaa tehtävää oikeasta laidasta ladataksesi sen editoriin
-- 💡 Vihje-painike paljastaa avainsanat tehtävän ratkaisemiseen
-- "Nollaa"-painike yläpalkissa tyhjentää edistymisen
+- `Ctrl/Cmd + Enter` runs the current query
+- Click an exercise in the right sidebar to load it into the editor
+- The 💡 hint button reveals keywords pointing toward the solution
+- The "Nollaa" (Reset) button in the header clears your progress
